@@ -1,0 +1,40 @@
+name: Factory feature request
+description: Ask the software factory to build a feature. You approve its spec before it starts.
+title: "Feature: "
+labels: ["factory"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        The factory reads this issue, posts a spec as a comment, and waits.
+        Reply `/approve` to start, or `/revise <what to change>` to get a new spec.
+  - type: textarea
+    id: what
+    attributes:
+      label: What should it do?
+      description: In plain words, from the user's point of view.
+      placeholder: Let people add tags to notes and filter the list by tag.
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why?
+      description: Who needs it and what problem it solves. Helps the factory make good assumptions.
+    validations:
+      required: false
+  - type: textarea
+    id: done
+    attributes:
+      label: How will you know it works?
+      description: Optional. Anything you want checked, e.g. "a note can have up to 5 tags".
+    validations:
+      required: false
+  - type: checkboxes
+    id: where
+    attributes:
+      label: Where
+      options:
+        - label: Web
+        - label: Mobile
+        - label: Backend only

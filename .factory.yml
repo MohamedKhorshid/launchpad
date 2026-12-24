@@ -1,0 +1,15 @@
+# Settings for the software factory (an automated issue-to-PR pipeline).
+# The factory reads this file from the default branch only, and agents may
+# not change it. Without a factory, this file does nothing.
+
+setup: make install      # run once in a fresh working copy
+verify: make verify      # must pass before anything is merged
+maxChangedLines: 800     # largest change the factory may merge in one PR
+
+# Paths agents must not change, added to the factory's own list
+# (.github/, .claude/, .mcp.json and this file).
+protectedPaths:
+  - devops/project.env
+  - devops/terraform/bootstrap/
+  - mobile/ios/
+  - mobile/android/

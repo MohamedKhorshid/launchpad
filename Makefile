@@ -2,7 +2,7 @@ ENV       ?= dev
 COMPONENT ?= all
 RUN       := scripts/run-workflow.sh
 
-.PHONY: help setup install dev test lint mobile deploy plan status mobile-build logs
+.PHONY: help setup install dev test lint verify mobile deploy plan status mobile-build logs
 
 help: ## Show commands
 	@grep -E '^[a-z-]+:.*##' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  \033[1m%-14s\033[0m %s\n", $$1, $$2}'
@@ -27,10 +27,21 @@ test: ## Run every test suite
 	cd backend && go test ./...
 	cd web && npm test
 	cd mobile && npm run typecheck
+	cd mobile && npm test
 
 lint: ## Lint and format checks
 	$(MAKE) -C backend lint
 	cd web && npm run typecheck
+
+verify: ## Every check CI runs except Terraform and Kong (run `make install` first)
+	$(MAKE) -C backend lint
+	cd backend && go test -race ./...
+	$(MAKE) -C backend build-linux
+	cd web && npm test
+	cd web && npm run build
+	cd mobile && npm run typecheck
+	cd mobile && npm test
+	cd mobile && npx expo install --check
 
 mobile: ## Start Expo pointed at your local backend
 	cd mobile && EXPO_PUBLIC_API_URL=http://localhost:8080 npx expo start

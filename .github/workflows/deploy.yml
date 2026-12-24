@@ -1,13 +1,10 @@
 name: Deploy
 
-# push to main -> dev (everything).
-# Manual / agent:
+# Manual only: merging to main never deploys. Start a run with `make deploy`, or:
 #   gh workflow run deploy.yml -f env=dev -f component=backend
 #   gh workflow run deploy.yml -f env=prod            # prod: main only, gated by the "prod" environment
+# The Setup workflow starts the first dev deploy itself.
 on:
-  push:
-    branches: [main]
-    paths-ignore: ["docs/**", "**/*.md", "mobile/**", ".claude/**"]
   workflow_dispatch:
     inputs:
       env:

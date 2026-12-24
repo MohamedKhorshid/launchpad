@@ -64,8 +64,10 @@ Every prod deploy then waits for your click, whoever triggered it.
 
 ```bash
 make dev                         # Go API :8080 + React :5173, no AWS involved
-git push                         # main -> Deploy workflow -> dev
-make deploy ENV=dev COMPONENT=web   # redeploy one part (triggers the workflow and waits)
+make verify                      # every CI check except Terraform and Kong
+git push                         # runs CI; never deploys
+make deploy ENV=dev              # deploy main to dev (triggers the workflow and waits)
+make deploy ENV=dev COMPONENT=web   # redeploy one part
 make plan ENV=dev                # Terraform plan, nothing applied
 make deploy ENV=prod             # from main, after reviewer approval
 make status                      # recent runs
@@ -77,7 +79,7 @@ make status                      # recent runs
 |----------|------------|--------------|
 | CI | every push / PR | Go, web, mobile checks; `terraform validate` |
 | Setup (one-time) | `make setup` | connects the repo to AWS |
-| Deploy | push to `main` (dev) or `make deploy` | Terraform apply + backend + web |
+| Deploy | `make deploy` (Setup runs the first dev deploy) | Terraform apply + backend + web |
 | Plan | PRs touching `devops/`, or `make plan` | Terraform plan, posted on the PR |
 | Destroy | you, from the Actions tab | tears down an env (type the env name to confirm) |
 | Mobile release | `make mobile-build` | EAS build, optional store submit |
