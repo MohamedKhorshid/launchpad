@@ -4,6 +4,7 @@
     "allow": [
       "Bash(make test)",
       "Bash(make lint)",
+      "Bash(make verify)",
       "Bash(make status)",
       "Bash(make logs:*)",
       "Bash(make plan)",

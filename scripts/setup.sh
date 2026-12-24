@@ -117,5 +117,5 @@ cat <<'EOF'
   Next:
     make dev           run backend (:8080) + web (:5173) locally
     claude             start Claude Code; try: /kickoff <your idea>
-    git push           to main -> CI deploys dev
+    make deploy        deploy what is on main to dev (pushing never deploys)
 EOF

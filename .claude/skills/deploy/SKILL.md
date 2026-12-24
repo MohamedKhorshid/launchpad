@@ -23,14 +23,15 @@ Never run `devops/scripts/*`, `terraform apply`, or `aws` commands locally.
 | Goal | Command |
 |------|---------|
 | Preview infra changes | `make plan ENV=dev` |
-| Deploy everything to dev | `make deploy ENV=dev` (also happens automatically on push to `main`) |
+| Deploy everything to dev | `make deploy ENV=dev` (pushing to `main` never deploys) |
 | Deploy one part | `make deploy ENV=dev COMPONENT=backend` (`infra`, `gateway`, `backend`, `web`) |
 | Recreate the backend instance (user data changed) | `scripts/run-workflow.sh deploy.yml -f env=dev -f component=infra -f replace_backend_instance=true` |
 | Recreate the gateway instance (its user data changed) | `scripts/run-workflow.sh deploy.yml -f env=dev -f component=infra -f replace_gateway_instance=true` |
 | Deploy to prod | `make deploy ENV=prod`: only when the user explicitly asks; runs from `main`; may wait for a reviewer in the GitHub `prod` environment |
 | Check runs / logs | `make status`, `gh run view <id> --log-failed` |
 
-After a push to `main`, follow the automatic dev deploy:
+`make deploy` waits for its run. To follow a deploy started elsewhere (for
+example by the Setup workflow):
 `gh run watch $(gh run list --workflow deploy.yml --limit 1 --json databaseId -q '.[0].databaseId') --exit-status`
 
 Before a deploy that includes `infra`, run `make plan ENV=<env>` and summarize

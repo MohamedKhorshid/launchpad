@@ -29,10 +29,24 @@ Then the loop is:
 1. `/kickoff` - Claude writes `docs/product/spec.md` and a slice-by-slice plan
 2. Design - make screens in Claude Design / Figma, then `/design-to-code`
 3. Build - "build slice 1"; Claude uses `/add-backend-module` for API work
-4. Ship - push to `main` and the Deploy workflow updates dev; Claude can run
-   `make deploy` / `make plan` itself and read the results
+4. Ship - push to `main`, then `make deploy ENV=dev`. Merging never deploys on
+   its own. Claude can run `make deploy` / `make plan` itself and read the results
 5. Mobile - `/release-mobile` for TestFlight and Google Play
 6. Friction with the template? `/template-feedback` logs it in `docs/feedback-log.md`
+
+`make verify` runs every check CI runs (except Terraform and Kong) in one go.
+
+## Factory-ready
+
+Every repo made from this template can be worked on by an automated agent
+pipeline (a "software factory") that turns GitHub issues into merged PRs:
+
+- `.factory.yml` marks the repo for the factory and sets its limits: the
+  verify command, the largest allowed change, and paths agents must not touch.
+- `.github/ISSUE_TEMPLATE/factory.yml` is the feature-request form.
+- `CLAUDE.md` has a **Factory mode** section with the rules for unattended runs.
+
+Without a factory, these files change nothing.
 
 ## What Claude may do
 

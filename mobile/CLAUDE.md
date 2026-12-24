@@ -11,4 +11,5 @@ Project specifics:
 - Theme tokens: `src/theme.ts` mirrors `docs/design/tokens.json`.
 - Install native packages with `npx expo install <pkg>`, never plain `npm install`.
 - Releases: see the `release-mobile` skill and `docs/mobile-release.md`.
-- Done means: `npm run typecheck` and `npx expo install --check` pass.
+- Tests: Jest with the `jest-expo` preset (`npm test`); see `src/api.test.ts`.
+- Done means: `npm run typecheck`, `npm test` and `npx expo install --check` pass.
