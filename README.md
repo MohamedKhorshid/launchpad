@@ -43,6 +43,8 @@ pipeline (a "software factory") that turns GitHub issues into merged PRs:
 
 - `.factory.yml` marks the repo for the factory and sets its limits: the
   verify command, the largest allowed change, and paths agents must not touch.
+- `evidence/evidence.mjs` uses the running app, so the factory can put
+  screenshots and API answers in each PR ([details](docs/getting-started.md#evidence)).
 - `.github/ISSUE_TEMPLATE/factory.yml` is the feature-request form.
 - `CLAUDE.md` has a **Factory mode** section with the rules for unattended runs.
 

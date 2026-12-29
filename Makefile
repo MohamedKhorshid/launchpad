@@ -2,7 +2,7 @@ ENV       ?= dev
 COMPONENT ?= all
 RUN       := scripts/run-workflow.sh
 
-.PHONY: help setup install dev test lint verify mobile deploy plan status mobile-build logs
+.PHONY: help setup install dev dev-all test lint verify mobile deploy plan status mobile-build logs
 
 help: ## Show commands
 	@grep -E '^[a-z-]+:.*##' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  \033[1m%-14s\033[0m %s\n", $$1, $$2}'
@@ -21,6 +21,13 @@ dev: ## Run backend (:8080) and web (:5173) together
 	@trap 'kill 0' INT TERM; \
 	(cd backend && go run ./cmd/server) & \
 	(cd web && npm run dev) & \
+	wait
+
+dev-all: ## Run backend (:8080), web (:5173) and the mobile app in a browser (:8081)
+	@trap 'kill 0' INT TERM; \
+	(cd backend && go run ./cmd/server) & \
+	(cd web && npm run dev) & \
+	(cd mobile && EXPO_PUBLIC_API_URL=http://localhost:8080 npx expo start --web --port 8081) & \
 	wait
 
 test: ## Run every test suite

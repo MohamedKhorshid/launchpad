@@ -71,7 +71,7 @@ function NotesScreen() {
         ListEmptyComponent={<Text style={{ color: c.muted }}>No notes yet.</Text>}
         renderItem={({ item }) => (
           <View style={[styles.item, { backgroundColor: c.surface, borderColor: c.border }]}>
-            <Text style={{ color: c.text, flex: 1 }}>{item.title}</Text>
+            <Text style={{ color: c.text, flex: 1, minWidth: 0 }}>{item.title}</Text>
             <Pressable onPress={() => api.deleteNote(item.id).then(refresh)} accessibilityRole="button">
               <Text style={{ color: colors.danger }}>Delete</Text>
             </Pressable>

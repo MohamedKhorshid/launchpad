@@ -13,3 +13,14 @@ protectedPaths:
   - devops/terraform/bootstrap/
   - mobile/ios/
   - mobile/android/
+
+# How the factory shows that a change works: it starts the app, runs the
+# script against it, opens the screens of the layers that changed, and puts
+# the screenshots and requests in the PR.
+evidence:
+  start: make dev-all
+  script: evidence/evidence.mjs
+  layers:
+    backend: { paths: [backend/], url: "http://localhost:8080" }
+    web: { paths: [web/], url: "http://localhost:5173" }
+    mobile: { paths: [mobile/], url: "http://localhost:8081" }   # the Expo app, run in a browser
