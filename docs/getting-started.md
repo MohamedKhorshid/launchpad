@@ -64,6 +64,7 @@ Every prod deploy then waits for your click, whoever triggered it.
 
 ```bash
 make dev                         # Go API :8080 + React :5173, no AWS involved
+make dev-all                     # the same, plus the mobile app in a browser on :8081
 make verify                      # every CI check except Terraform and Kong
 git push                         # runs CI; never deploys
 make deploy ENV=dev              # deploy main to dev (triggers the workflow and waits)
@@ -72,6 +73,25 @@ make plan ENV=dev                # Terraform plan, nothing applied
 make deploy ENV=prod             # from main, after reviewer approval
 make status                      # recent runs
 ```
+
+## Evidence
+
+Only used with a software factory. Before it opens a PR, the factory starts the
+app with `make dev-all`, runs `evidence/evidence.mjs` against it, and opens the
+screens of the layers that changed: web at phone and desktop width, mobile in a
+browser at phone width. The PR then shows the screenshots and the API's answers.
+A wrong answer, a page error or a control off the screen sends the change back.
+
+Keep the script in step with the app: fill it with data at the limits of what
+the app allows, and check the answers. The settings are in `.factory.yml`.
+
+To run it yourself, with `make dev-all` running in another terminal:
+
+```bash
+node evidence/evidence.mjs       # prints nothing when every answer is right
+```
+
+It adds notes to the running app, which keeps them until you restart it.
 
 ## Workflows
 
