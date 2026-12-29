@@ -47,3 +47,10 @@ for (const title of titles) assert.ok(listed.body.items.some((n) => n.title === 
 const temporary = await call("POST", "/v1/notes", { title: "Delete me" });
 assert.equal((await call("DELETE", `/v1/notes/${temporary.body.id}`)).status, 204, "delete");
 assert.equal((await call("GET", `/v1/notes/${temporary.body.id}`)).status, 404, "read a deleted note");
+
+// Screens that only show after a tap or some typing. The factory does the
+// steps in a browser and puts a screenshot in the PR; by hand, nothing happens.
+globalThis.evidence?.scene("Title too long", {
+  steps: [{ type: "Write a note", text: "W".repeat(MAX_TITLE + 1) }, { tap: "Add" }],
+  see: ["max 200 chars"],
+});
