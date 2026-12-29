@@ -85,6 +85,11 @@ A wrong answer, a page error or a control off the screen sends the change back.
 Keep the script in step with the app: fill it with data at the limits of what
 the app allows, and check the answers. The settings are in `.factory.yml`.
 
+A **scene** shows a screen that only appears after a tap or some typing, such as
+a form error: `evidence.scene(name, { steps, see, dontSee })`. The factory does
+the steps and checks which texts show. Steps find a control by its exact
+accessible name, or a field by its placeholder. The script has an example.
+
 To run it yourself, with `make dev-all` running in another terminal:
 
 ```bash
